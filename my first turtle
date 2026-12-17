@@ -1,0 +1,73 @@
+
+import turtle
+import random
+# Create the window and set its background
+screen = turtle.Screen()
+screen.title("Turtle Race Game")
+screen.bgcolor("green")
+screen.title("My first Turtle")
+screen.setup(width=1100, height=600)
+screen.screensize(1100, 600)
+# finish line
+# Draw a checkered finish line at x = 420
+finish = turtle.Turtle()
+finish.hideturtle()
+finish.speed(0)
+finish.penup()
+
+square_size = 20
+racers = []
+colors = ["red", "blue", "yellow", "purple"]
+for row in range(12):
+    for column in range(2):
+        x = 420 + column * square_size
+        y = 120 - row * square_size
+
+        if (row + column) % 2 == 0:
+            finish.color("black")
+        else:
+            finish.color("white")
+
+        finish.goto(x, y)
+        finish.begin_fill()
+
+        for side in range(4):
+            finish.forward(square_size)
+            finish.right(90)
+
+        finish.end_fill()
+# Create the four racers
+for i, color in enumerate(colors):
+    racer = turtle.Turtle()
+    racer.shape("turtle")
+    racer.color(color)
+    racer.penup()
+    racer.goto(-200, 90 - i * 60)
+    racers.append(racer)
+
+
+
+# Race until a turtle reaches the finish line
+winner = None
+
+while winner is None:
+    for racer in racers:
+        racer.forward(random.randint(1, 10))
+
+        if racer.xcor() >= 420:
+            winner = racer
+            break
+message = turtle.Turtle()
+message.hideturtle()
+message.color("white")
+message.penup()
+message.goto(0, 150)
+message.write(
+    winner.pencolor().capitalize() + " wins!",
+    align="center",
+    font= ("Arial", 24, "bold")
+)
+
+
+# Keep the window open until you close it
+turtle.done()
