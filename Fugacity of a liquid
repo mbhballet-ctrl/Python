@@ -1,0 +1,28 @@
+# Calculating Fugacity with Poynting correction and the second virial coefficient
+#example data
+T = 300.0          # K
+P = 5_000_000.0    # Pa
+P_sat = 100_000.0  # Pa
+B = -0.00012       # m^3/mol
+V_liquid = 0.00010 # m^3/mol
+
+import math
+def liquid_fugacity(T, P, P_sat, B, V_liquid):
+    #inputs
+    # T : float, temperature [k]
+    # P: float, pressure of system [Pa]
+    # P_Sat: float, saturation pressure of system at T [Pa]
+    # B: float, second virial coefficient at T [m^3/mol]
+    # V_liquid; float, volume of liquid at T [m^3/mol]
+    #output:
+    # liquid fugacity [Pa]
+
+    R= 8.314 # constant [Pa m^3/(mol k)]
+    phi_sat = math.exp(B * P_sat / (R * T))
+    poynting = math.exp(V_liquid* (P-P_sat) / (R * T))
+    fugacity = P_sat * poynting * phi_sat
+    return fugacity
+f = liquid_fugacity(T, P, P_sat, B, V_liquid)
+
+print(f"Liquid fugacity: {f:,.0f} Pa")
+print(f"Liquid fugacity: {f / 100_000:.3f} bar")
